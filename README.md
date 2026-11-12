@@ -1,48 +1,82 @@
 # wenjuan
 
-This template should help get you started developing with Vue 3 in Vite.
+一个基于 Vue 3 的问卷编辑器系统，支持拖拽编辑题型、本地存储问卷、预览、生成在线答题链接与导出 PDF。
 
-## Recommended IDE Setup
+## 技术栈
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- 前端：Vue 3 + TypeScript + Vite + Pinia + Element Plus + vue-router
+- 本地存储：Dexie (IndexedDB)
+- 后端服务：Express（见 `server/` 目录，提供在线问卷与图片上传接口）
 
-## Recommended Browser Setup
+## 目录结构
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+```
+├── src/            # 前端源码
+│   ├── components/ # 业务组件（题型组件、编辑器组件等）
+│   ├── configs/    # 题型默认状态、组件映射等配置
+│   ├── db/         # IndexedDB 数据库定义与操作
+│   ├── stores/     # Pinia 状态管理
+│   ├── types/      # TypeScript 类型定义
+│   ├── utils/      # 工具函数与 hooks
+│   └── views/      # 页面（首页、编辑器、物料、预览、答题等）
+├── server/         # Express 后端服务（server.js，端口 3001）
+└── uploads/        # 图片上传目录（由 server 自动创建）
+```
 
-## Type Support for `.vue` Imports in TS
+## 项目启动
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+前端和后端需要分别启动。
 
-## Customize configuration
+### 1. 启动后端服务
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+```sh
+cd server
+pnpm install
+pnpm start
+```
 
-## Project Setup
+服务运行在 `http://localhost:3001`，提供以下接口：
+
+| 方法 | 路径                 | 说明                           |
+| ---- | -------------------- | ------------------------------ |
+| POST | `/api/saveQuiz`      | 存储在线问卷数据（内存中）     |
+| GET  | `/api/getQuiz/:id`   | 根据 id 获取问卷内容           |
+| POST | `/api/submitAnswers` | 提交答题答案                   |
+| POST | `/api/upload`        | 上传图片，返回可访问的图片地址 |
+
+### 2. 启动前端
 
 ```sh
 pnpm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
+前端开发服务器已将 `/api` 和 `/uploads` 代理到 `http://localhost:3001`（见 `vite.config.ts`），无需额外配置。
+
+## 常用命令
+
+### 类型检查、编译并压缩（生产构建）
 
 ```sh
 pnpm build
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### 仅类型检查
+
+```sh
+pnpm type-check
+```
+
+### Lint
 
 ```sh
 pnpm lint
 ```
+
+## 功能说明
+
+- **首页**：问卷列表，支持查看、编辑、删除（数据存于浏览器 IndexedDB）
+- **编辑器**：从左侧题型面板点击添加组件，支持拖拽排序、右侧属性编辑、保存/更新问卷
+- **预览**：查看问卷效果，可生成在线答题链接（依赖后端服务）或导出本地 PDF
+- **在线答题**：通过分享的 `/quiz/:id` 链接填写并提交答案
+- **物料面板**：单独预览和配置各题型组件
