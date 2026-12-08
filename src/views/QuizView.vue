@@ -3,6 +3,7 @@ import { onMounted, computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { useSurveyNo } from '@/utils/hooks';
 import { restoreComponentStatus } from '@/utils';
+import { request } from '@/utils/request';
 import type { QuizData } from '@/types';
 import { ElMessage } from 'element-plus';
 
@@ -14,8 +15,8 @@ const quizData = ref<QuizData>({
 })
 onMounted(async () => {
   const quizId = route.params.id;
-  const response = await fetch(`/api/getQuiz/${quizId}`);
-  const data = await response.json();
+  // 后端统一响应体为 { code, message, data }，问卷内容在 data 中
+  const data: any = await request(`/api/getQuiz/${quizId}`);
   data.coms = JSON.parse(data.coms);
   restoreComponentStatus(data.coms);
   quizData.value = data;
@@ -32,11 +33,8 @@ const updateAnswer = (index: number, answer: string) => {
 
 const submitAnswers = async () => {
   const quizId = route.params.id;
-  await fetch(`/api/submitAnswers/${quizId}`, {
+  await request(`/api/submitAnswers/${quizId}`, {
     method: 'post',
-    headers: {
-      'Content-type': 'application/json'
-    },
     body: JSON.stringify({
       quizId,
       answers: answers.value

@@ -11,9 +11,15 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/login',
+      name: 'login',
+      component: () => import('@/views/LoginView.vue'),
+    },
+    {
       path: '/preview/:id(\\d+)',
       name: 'preview',
       component: () => import('@/views/Preview.vue'),
+      meta: { requiresAuth: true },
     },
     {
       path: '/quiz/:id',
@@ -24,6 +30,7 @@ const router = createRouter({
       path: '/editor/:id(\\d+)?',
       name: 'editor',
       component: () => import('@/views/EditorView/index.vue'),
+      meta: { requiresAuth: true },
       children: [
         {
           path: 'survey-type',
@@ -42,6 +49,7 @@ const router = createRouter({
       name: 'materials',
       component: () => import('@/views/MaterialsView/index.vue'),
       redirect: '/select-group',
+      meta: { requiresAuth: true },
       children: [
         {
           path: '/select-group',
@@ -136,6 +144,11 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
+  // 未登录访问受保护页面时跳转登录页
+  if (to.matched.some((record) => record.meta.requiresAuth) && !localStorage.getItem('wenjuan_token')) {
+    next({ name: 'login' });
+    return;
+  }
   const activeView = localStorage.getItem('activeView');
   const store = useMaterialStore();
   if (activeView === 'materials' && to.name) {

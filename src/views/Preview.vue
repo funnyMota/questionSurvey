@@ -8,6 +8,7 @@ import { useSurveyNo } from '@/utils/hooks'
 import { canUsedForPDF } from '@/types/store'
 import { ElMessage } from 'element-plus';
 import { v4 as uuidv4 } from 'uuid'
+import { request } from '@/utils/request'
 
 const store = useEditorStore();
 const route = useRoute();
@@ -43,21 +44,23 @@ const getPDF = () => {
 
 const dialogVisible = ref(false);
 const quizLink = ref('');
-const getInternet = () => {
+const getInternet = async () => {
   const id = uuidv4();
-  fetch('/api/saveQuiz', {
-    method: 'post',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      id,
-      quizData: {
-        coms: JSON.stringify(store.coms),
-        surveyCount: store.surveyCount,
-      }
+  try {
+    await request('/api/saveQuiz', {
+      method: 'post',
+      body: JSON.stringify({
+        id,
+        quizData: {
+          coms: JSON.stringify(store.coms),
+          surveyCount: store.surveyCount,
+        }
+      })
     })
-  })
+  } catch (err) {
+    ElMessage.error((err as Error).message);
+    return;
+  }
   quizLink.value = `${window.location.origin}/quiz/${id}`;
   dialogVisible.value = true;
 }

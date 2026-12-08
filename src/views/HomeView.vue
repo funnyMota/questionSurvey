@@ -1,6 +1,15 @@
 <template>
   <div class="container">
-    <h1 class="font-weight-100 text-center">问卷系统</h1>
+    <div class="mb-15 header">
+      <h1 class="font-weight-100 text-center">问卷系统</h1>
+      <div class="header-right">
+        <template v-if="user">
+          <span class="mr-10">{{ user.username }}（{{ user.role === 'admin' ? '管理员' : '用户' }}）</span>
+          <el-button size="small" @click="logout">退出登录</el-button>
+        </template>
+        <el-button v-else type="primary" size="small" @click="goToLogin">登录</el-button>
+      </div>
+    </div>
     <!--按钮组-->
     <div class="mb-15">
       <el-button type="primary" :icon="Plus" @click="goToEditor">创建问卷</el-button>
@@ -30,6 +39,17 @@ import { deleteSurveyById, getAllSurvey } from '@/db/operation';
 import type { SurveyDBData, SurveyDBReturnData } from '@/types';
 import { formatDate } from '@/utils/index'
 import { ElMessageBox, ElMessage } from 'element-plus';
+import { getUser, clearAuth } from '@/utils/auth';
+const user = ref(getUser());
+
+const goToLogin = () => {
+  router.push('/login');
+};
+const logout = () => {
+  clearAuth();
+  user.value = null;
+  ElMessage.success('已退出登录');
+};
 const tableData = ref<SurveyDBData[]>([])
 function getData() {
   getAllSurvey().then(res => {
@@ -85,5 +105,15 @@ onMounted(() => {
 <style scoped lang="scss">
 .container {
   padding: 20px;
+}
+.header {
+  position: relative;
+}
+.header-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
 }
 </style>
