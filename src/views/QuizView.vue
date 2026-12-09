@@ -65,3 +65,93 @@ const submitAnswers = async () => {
   width: 800px;
 }
 </style>
+
+<style lang="scss">
+@media (max-width: 600px) {
+  .quiz-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .quiz-container * {
+    box-sizing: border-box;
+  }
+
+  .quiz-container .content,
+  .quiz-container .content > div,
+  .quiz-container .radio-group,
+  .quiz-container .checkbox-group,
+  .quiz-container .select-group {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .quiz-container .el-radio-group,
+  .quiz-container .el-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .quiz-container .el-radio,
+  .quiz-container .el-checkbox {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 40px;
+    margin-right: 0;
+    padding: 8px 4px;
+    white-space: normal;
+    word-break: break-all;
+  }
+
+  .quiz-container .el-radio__label,
+  .quiz-container .el-checkbox__label {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+
+  .quiz-container .picOption .el-radio__label,
+  .quiz-container .picOption .el-checkbox__label,
+  .quiz-container .picOption .container {
+    width: 100%;
+  }
+
+  .quiz-container img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .quiz-container .el-input,
+  .quiz-container .el-select,
+  .quiz-container .el-textarea {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .quiz-container .title {
+    font-size: 17px !important;
+    line-height: 1.5;
+    word-break: break-all;
+  }
+
+  .quiz-container .content h1 {
+    max-width: 100%;
+    font-size: 24px !important;
+    line-height: 1.5;
+  }
+}
+</style>

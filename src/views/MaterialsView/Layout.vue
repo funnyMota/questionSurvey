@@ -114,4 +114,43 @@ provide('getLink', getLink)
   overflow-y: scroll;
   border-left: 1px solid var(--border-color);
 }
+
+@media (max-width: 600px) {
+  .layout-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .left {
+    box-sizing: border-box;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+  }
+
+  .center {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 160px;
+    padding: 16px;
+    overflow-y: visible;
+    border-top: 1px solid var(--border-color);
+    border-left: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .right {
+    width: 100%;
+    height: auto;
+    overflow-y: visible;
+    border-top: 1px solid var(--border-color);
+    border-left: 0;
+
+    :deep(.editPannelContainer) {
+      padding: 16px;
+    }
+  }
+}
 </style>

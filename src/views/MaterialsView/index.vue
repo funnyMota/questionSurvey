@@ -117,4 +117,44 @@ h1 {
   width: calc(1180px - 60px);
   height: 100%;
 }
+
+@media (max-width: 600px) {
+  h1 {
+    height: auto;
+    margin: 16px 0;
+    font-size: 24px;
+    line-height: 1.5;
+  }
+
+  .container {
+    box-sizing: border-box;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    padding: 0 12px 12px;
+  }
+
+  .category {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 12px;
+
+    >.category-item {
+      flex: 0 0 70px;
+      height: 64px;
+      margin-bottom: 0;
+      border-radius: var(--border-radius-lg);
+    }
+  }
+
+  .coms {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+  }
+}
 </style>

@@ -66,5 +66,23 @@ const submit = async () => {
 }
 .login-card {
   width: 420px;
+  max-width: 92%;
+}
+
+@media (max-width: 600px) {
+  .login-container {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 40px 12px 0;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 100%;
+
+    :deep(.el-card__body) {
+      padding: 16px;
+    }
+  }
 }
 </style>

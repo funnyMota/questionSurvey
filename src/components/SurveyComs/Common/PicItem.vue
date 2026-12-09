@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, inject, watch } from 'vue'
+import { ref, inject, watch, unref, type ComputedRef } from 'vue'
 import { Upload } from '@element-plus/icons-vue';
 import type { UploadProps } from 'element-plus'
 import { ElMessage } from 'element-plus'
@@ -25,6 +25,7 @@ const props = defineProps({
 
 const imageUrl = ref()
 const getLink = inject<GetLink>('getLink', () => { })
+const comIndex = inject<ComputedRef<number> | number | null>('comIndex', null)
 watch(() => props.value, async (newVal) => {
   if (newVal) {
     const response = await fetch(newVal);
@@ -39,10 +40,12 @@ watch(() => props.value, async (newVal) => {
 })
 const handleAvatarSuccess: UploadProps['onSuccess'] = async (response) => {
   if (getLink) {
-    getLink({
+    const payload: any = {
       index: props.index,
       link: response.imageUrl,
-    })
+      comIndex: comIndex ? unref(comIndex) : null,
+    }
+    getLink(payload)
   }
 }
 const beforeAvatarUpload: UploadProps['beforeUpload'] = (rawFile) => {
@@ -90,7 +93,14 @@ const beforeAvatarUpload: UploadProps['beforeUpload'] = (rawFile) => {
   >.top {
     width: 100%;
     height: 200px;
+    overflow: hidden;
     background-color: var(--font-color-lightest);
+
+    :deep(.avatar-uploader),
+    :deep(.el-upload) {
+      width: 100%;
+      height: 100%;
+    }
   }
 
   >.bottom {
@@ -105,8 +115,10 @@ const beforeAvatarUpload: UploadProps['beforeUpload'] = (rawFile) => {
 }
 
 .avatar {
-  width: 200px;
-  height: 200px;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100% !important;
   object-fit: contain;
 }
 </style>

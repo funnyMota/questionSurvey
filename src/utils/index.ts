@@ -71,8 +71,8 @@ export function updateInitStatusBeforeAdd(comStatus: Status, newMaterialName: Ma
 
 // 处理日期格式的辅助方法
 export function formatDate(
-  row: SurveyDBData,
-  column: TableColumnCtx<SurveyDBData>,
+  row: SurveyDBData | null,
+  column: TableColumnCtx<SurveyDBData> | null,
   cellValue: number,
 ) {
   const options: Intl.DateTimeFormatOptions = {
